@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Checklist Live</title>
+<style>
+body { font-family: Arial; padding:20px; }
+table { width:100%; border-collapse: collapse; }
+th, td { border:1px solid #ccc; padding:10px; }
+th { background: yellow; }
+
+.before { background:#cfe2f3; }
+.during { background:#ff4d4d; color:white; }
+</style>
+</head>
+<body>
+
+<h2>Checklist (Live)</h2>
+
+<table>
+<thead>
+<tr>
+<th>หัวข้อ</th>
+<th>สถานะ</th>
+<th>ลิงก์</th>
+</tr>
+</thead>
+<tbody id="data"></tbody>
+</table>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxFf6lmYg1BlVqslCCgaVxXOHdQ8k5J319F68prvgPcSsjLHgwgXj35uF_t9ucyKZYM/exec";
+
+async function loadData() {
+  const res = await fetch(API_URL);
+  const data = await res.json();
+
+  const tbody = document.getElementById("data");
+  tbody.innerHTML = "";
+
+  data.forEach(item => {
+    const statusClass = item.status === "ก่อนทำ" ? "before" : "during";
+
+    const row = `
+      <tr>
+        <td>${item.title}</td>
+        <td class="${statusClass}">${item.status}</td>
+        <td><a href="${item.link}" target="_blank">เปิด</a></td>
+      </tr>
+    `;
+
+    tbody.innerHTML += row;
+  });
+}
+
+loadData();
+
+// รีเฟรชทุก 5 วิ
+setInterval(loadData, 5000);
+</script>
+
+</body>
+</html>
